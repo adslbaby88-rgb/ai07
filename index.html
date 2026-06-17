@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI易學：文明、科技與宇宙演化｜陳易生</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #04060d;
+  --deep: #070c1a;
+  --cosmos: #0d1528;
+  --nebula: #121e38;
+  --stardust: #1c2d52;
+  --gold: #c8923a;
+  --gold-bright: #e8b45a;
+  --gold-dim: #7a5520;
+  --cyan: #3ab8c8;
+  --cyan-dim: #1a5a64;
+  --red-seal: #a03030;
+  --text: #e8e0d0;
+  --text-mid: #b0a888;
+  --text-dim: #6a6050;
+  --text-faint: #3a3428;
+  --border: rgba(200,146,58,0.2);
+  --border-strong: rgba(200,146,58,0.45);
+  --serif: 'Noto Serif TC', serif;
+  --sans: 'Noto Sans TC', sans-serif;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family:var(--serif); background:var(--void); color:var(--text); overflow-x:hidden; }
+
+/* ── STARS BG ── */
+.stars {
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse at 20% 30%, rgba(58,120,200,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 70%, rgba(200,58,120,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(58,184,200,0.03) 0%, transparent 70%);
+}
+.stars::before {
+  content:''; position:absolute; inset:0;
+  background-image:
+    radial-gradient(1px 1px at 15% 25%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 12%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 78% 40%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 65%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 60% 80%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 88% 15%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 33% 88%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 5% 50%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 92% 60%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 35%, rgba(200,146,58,0.8) 0%, transparent 100%);
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 3rem; height:58px;
+  background:rgba(4,6,13,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:0.5px solid var(--border);
+}
+.nav-brand { display:flex; flex-direction:column; gap:1px; text-decoration:none; }
+.nav-brand-main { font-size:0.85rem; letter-spacing:0.2em; color:var(--gold); font-weight:500; }
+.nav-brand-sub { font-family:var(--sans); font-size:0.55rem; letter-spacing:0.3em; color:var(--text-dim); text-transform:uppercase; }
+.nav-links { display:flex; gap:2.5rem; list-style:none; }
+.nav-links a { font-family:var(--sans); font-size:0.72rem; letter-spacing:0.15em; color:var(--text-mid); text-decoration:none; transition:color 0.2s; }
+.nav-links a:hover { color:var(--gold); }
+.nav-series { font-family:var(--sans); font-size:0.65rem; letter-spacing:0.2em; color:var(--text-dim); border:0.5px solid var(--gold-dim); padding:0.3rem 0.9rem; }
+
+/* ── HERO ── */
+#hero {
+  min-height:100vh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  position:relative; z-index:1;
+  padding:80px 2rem 4rem;
+}
+.hero-hex-ring {
+  position:relative; width:160px; height:160px; margin-bottom:3rem;
+}
+.hero-hex-ring svg { width:100%; height:100%; }
+.ring-spin { animation:spin 30s linear infinite; transform-origin:center; }
+.ring-spin2 { animation:spin 20s linear infinite reverse; transform-origin:center; }
+@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+.hero-inner-symbol {
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:2.5rem; color:var(--gold-bright); opacity:0.9;
+}
+.hero-series-badge {
+  font-family:var(--sans); font-size:0.65rem; letter-spacing:0.4em; color:var(--cyan);
+  text-transform:uppercase; margin-bottom:1.5rem;
+  border:0.5px solid var(--cyan-dim); padding:0.35rem 1.2rem;
+}
+.hero-title {
+  font-size:clamp(2.2rem,6vw,4.5rem); font-weight:300; letter-spacing:0.2em;
+  color:var(--text); text-align:center; margin-bottom:0.5rem; line-height:1.2;
+}
+.hero-title span { color:var(--gold-bright); }
+.hero-subtitle {
+  font-size:clamp(0.9rem,2vw,1.2rem); font-weight:300; letter-spacing:0.25em;
+  color:var(--text-mid); margin-bottom:0.5rem;
+}
+.hero-sub-en {
+  font-family:var(--sans); font-size:0.65rem; letter-spacing:0.35em; color:var(--text-dim);
+  text-transform:uppercase; margin-bottom:3.5rem;
+}
+.hero-quote {
+  max-width:500px; text-align:center; margin-bottom:3.5rem;
+  border-top:0.5px solid var(--border); border-bottom:0.5px solid var(--border);
+  padding:1.5rem 0;
+}
+.hero-quote p {
+  font-size:0.95rem; line-height:2.4; letter-spacing:0.06em; color:var(--text-mid);
+}
+.hero-quote strong { color:var(--gold); font-weight:500; }
+.hero-cta { display:flex; gap:1.5rem; align-items:center; }
+.btn-gold {
+  padding:0.8rem 2.5rem; background:var(--gold); color:var(--void);
+  font-family:var(--sans); font-size:0.75rem; letter-spacing:0.2em;
+  border:none; cursor:pointer; transition:background 0.2s; text-decoration:none;
+  font-weight:500;
+}
+.btn-gold:hover { background:var(--gold-bright); }
+.btn-outline {
+  padding:0.8rem 2.5rem; background:transparent; color:var(--text-mid);
+  font-family:var(--sans); font-size:0.75rem; letter-spacing:0.2em;
+  border:0.5px solid var(--border-strong); cursor:pointer; transition:all 0.2s;
+  text-decoration:none;
+}
+.btn-outline:hover { border-color:var(--gold); color:var(--gold); }
+.scroll-hint {
+  position:absolute; bottom:2rem; left:50%; transform:translateX(-50%);
+  display:flex; flex-direction:column; align-items:center; gap:0.5rem;
+  font-family:var(--sans); font-size:0.6rem; letter-spacing:0.25em; color:var(--text-faint);
+}
+.scroll-line { width:0.5px; height:36px; background:linear-gradient(var(--gold-dim),transparent); animation:pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+/* ── SHARED ── */
+section { padding:6rem 0; position:relative; z-index:1; }
+.section-inner { max-width:1100px; margin:0 auto; padding:0 3rem; }
+.section-tag { font-family:var(--sans); font-size:0.6rem; letter-spacing:0.5em; color:var(--cyan); text-transform:uppercase; margin-bottom:0.8rem; }
+.section-title { font-size:1.7rem; font-weight:300; letter-spacing:0.2em; color:var(--text); margin-bottom:0.6rem; }
+.section-sub { font-family:var(--sans); font-size:0.8rem; letter-spacing:0.08em; color:var(--text-dim); margin-bottom:2.5rem; line-height:1.8; }
+.divider-gold { width:50px; height:1px; background:linear-gradient(90deg,var(--gold),transparent); margin-bottom:3rem; }
+
+/* ── ABOUT ── */
+#about { background:linear-gradient(180deg, var(--void) 0%, var(--deep) 100%); }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; }
+.about-text p { font-size:0.88rem; line-height:2.4; letter-spacing:0.04em; color:var(--text-mid); margin-bottom:1.2rem; }
+.about-text em { font-style:normal; color:var(--gold); }
+.about-key-line {
+  border-left:2px solid var(--gold); padding-left:1.5rem;
+  margin:2rem 0; font-size:1rem; line-height:2.3; letter-spacing:0.08em; color:var(--text);
+}
+.triangle {
+  background:var(--nebula); border:0.5px solid var(--border);
+  padding:2.5rem; display:flex; flex-direction:column; align-items:center; gap:1.5rem;
+}
+.triangle-title { font-family:var(--sans); font-size:0.6rem; letter-spacing:0.4em; color:var(--text-dim); }
+.triangle-svg { width:220px; height:200px; }
+.triangle-formula {
+  font-family:var(--sans); font-size:0.78rem; letter-spacing:0.15em;
+  color:var(--text-mid); text-align:center; line-height:2;
+}
+.triangle-formula strong { color:var(--gold); }
+
+/* ── CHAPTERS ── */
+#chapters { background:var(--deep); }
+.ch-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:1px; background:var(--border); }
+.ch-card {
+  background:var(--cosmos); padding:2rem 1.75rem;
+  cursor:pointer; transition:background 0.15s; position:relative; overflow:hidden;
+}
+.ch-card:hover { background:var(--nebula); }
+.ch-card::after {
+  content:attr(data-sym);
+  position:absolute; right:-0.5rem; bottom:-1rem;
+  font-size:5rem; opacity:0.04; pointer-events:none; line-height:1;
+  color:var(--gold);
+}
+.ch-num { font-family:var(--sans); font-size:0.58rem; letter-spacing:0.4em; color:var(--text-dim); margin-bottom:0.5rem; }
+.ch-hexname { font-size:0.72rem; letter-spacing:0.2em; color:var(--gold); margin-bottom:0.3rem; }
+.ch-title { font-size:1.05rem; font-weight:400; letter-spacing:0.1em; color:var(--text); margin-bottom:0.6rem; line-height:1.5; }
+.ch-tagline { font-family:var(--sans); font-size:0.72rem; line-height:1.8; color:var(--text-mid); letter-spacing:0.03em; }
+
+/* ── CIVILIZATION TIMELINE ── */
+#civ { background:linear-gradient(180deg,var(--deep) 0%, var(--cosmos) 100%); }
+.civ-timeline { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); margin-bottom:3rem; }
+.civ-era {
+  background:var(--cosmos); padding:2rem 1.5rem 2.5rem;
+  cursor:pointer; transition:background 0.15s;
+  position:relative; overflow:hidden;
+}
+.civ-era:hover { background:var(--nebula); }
+.civ-era.active { background:var(--stardust); border-top:2px solid var(--gold); }
+.era-symbol { font-size:2.5rem; margin-bottom:0.75rem; opacity:0.7; }
+.era-hex { font-family:var(--sans); font-size:0.6rem; letter-spacing:0.25em; color:var(--gold); margin-bottom:0.3rem; }
+.era-name { font-size:1.1rem; letter-spacing:0.15em; color:var(--text); margin-bottom:0.5rem; }
+.era-period { font-family:var(--sans); font-size:0.6rem; letter-spacing:0.2em; color:var(--text-dim); }
+.civ-detail {
+  background:var(--nebula); border:0.5px solid var(--border);
+  padding:2.5rem; display:none;
+}
+.civ-detail.active { display:grid; grid-template-columns:1fr 1fr; gap:3rem; }
+.civ-detail-text p { font-size:0.85rem; line-height:2.3; color:var(--text-mid); margin-bottom:1rem; letter-spacing:0.04em; }
+.civ-detail-text h4 { font-size:0.95rem; letter-spacing:0.15em; color:var(--text); margin-bottom:1rem; font-weight:400; }
+.civ-chars { display:flex; flex-direction:column; gap:0.75rem; }
+.civ-char {
+  display:flex; align-items:center; gap:1rem;
+  padding:0.75rem 1rem; background:var(--cosmos);
+  font-family:var(--sans); font-size:0.75rem; letter-spacing:0.1em; color:var(--text-mid);
+}
+.civ-char-icon { font-size:1.2rem; opacity:0.7; flex-shrink:0; }
+
+/* ── TRIANGLE SECTION ── */
+#triad { background:var(--cosmos); }
+.triad-visual {
+  display:flex; flex-direction:column; align-items:center; gap:3rem; padding:3rem 0;
+}
+.triad-row { display:flex; gap:1px; align-items:stretch; background:var(--border); }
+.triad-col { background:var(--nebula); padding:2rem; width:280px; }
+.triad-col-label {
+  font-family:var(--sans); font-size:0.6rem; letter-spacing:0.4em;
+  color:var(--cyan); margin-bottom:0.75rem;
+}
+.triad-col-title { font-size:1.2rem; letter-spacing:0.15em; color:var(--text); margin-bottom:1rem; font-weight:400; }
+.triad-items { display:flex; flex-direction:column; gap:0.4rem; }
+.triad-item {
+  font-family:var(--sans); font-size:0.7rem; letter-spacing:0.08em;
+  color:var(--text-dim); padding:0.3rem 0;
+  border-bottom:0.5px solid rgba(255,255,255,0.04);
+}
+.triad-connector {
+  font-family:var(--sans); font-size:0.65rem; letter-spacing:0.3em;
+  color:var(--gold-dim); text-align:center;
+}
+
+/* ── ORACLE SECTION ── */
+#oracle { background:var(--void); }
+.oracle-container {
+  max-width:700px; margin:0 auto; text-align:center; padding:2rem 0;
+}
+.oracle-hex-display {
+  font-size:5rem; color:var(--gold); margin-bottom:1.5rem; opacity:0.75;
+  transition:all 0.4s ease;
+}
+.oracle-q {
+  font-size:1.2rem; font-weight:300; letter-spacing:0.12em; color:var(--text);
+  line-height:2; margin-bottom:0.75rem; min-height:4rem;
+}
+.oracle-meta {
+  font-family:var(--sans); font-size:0.65rem; letter-spacing:0.3em;
+  color:var(--text-dim); margin-bottom:2.5rem;
+}
+.oracle-btn {
+  padding:0.85rem 3rem; background:transparent; color:var(--gold);
+  font-family:var(--sans); font-size:0.72rem; letter-spacing:0.3em;
+  border:0.5px solid var(--gold-dim); cursor:pointer; transition:all 0.2s;
+  margin-bottom:2rem;
+}
+.oracle-btn:hover { background:rgba(200,146,58,0.08); border-color:var(--gold); }
+.oracle-ai-btn {
+  display:block; width:100%; padding:0.85rem; background:var(--stardust);
+  color:var(--text); font-family:var(--sans); font-size:0.72rem; letter-spacing:0.2em;
+  border:0.5px solid var(--border-strong); cursor:pointer; transition:all 0.2s;
+  margin-bottom:1.5rem;
+}
+.oracle-ai-btn:hover { background:var(--nebula); border-color:var(--gold); }
+.oracle-response {
+  text-align:left; font-size:0.85rem; line-height:2.4; letter-spacing:0.04em;
+  color:var(--text-mid);
+  border-left:2px solid var(--gold-dim); padding-left:1.5rem;
+  display:none;
+}
+.oracle-response.visible { display:block; }
+.oracle-loading {
+  font-family:var(--sans); font-size:0.72rem; letter-spacing:0.2em;
+  color:var(--text-dim); display:none;
+  animation:pulse 1.4s ease-in-out infinite;
+}
+.oracle-loading.visible { display:block; }
+
+/* ── APPENDIX ── */
+#appendix { background:linear-gradient(180deg, var(--deep) 0%, var(--void) 100%); }
+.hex64-grid { display:grid; grid-template-columns:repeat(8,1fr); gap:1px; background:var(--border); }
+.hex64-cell {
+  background:var(--cosmos); padding:0.9rem 0.5rem;
+  display:flex; flex-direction:column; align-items:center; gap:0.3rem;
+  cursor:pointer; transition:background 0.15s;
+}
+.hex64-cell:hover { background:var(--nebula); }
+.h64-sym { font-size:1.1rem; }
+.h64-name { font-family:var(--sans); font-size:0.55rem; letter-spacing:0.1em; color:var(--text-dim); }
+.h64-num { font-family:var(--sans); font-size:0.5rem; color:var(--text-faint); }
+
+/* ── AUTHOR ── */
+#author { background:var(--void); border-top:0.5px solid var(--border); }
+.author-inner { display:grid; grid-template-columns:180px 1fr; gap:4rem; align-items:start; }
+.author-emblem {
+  display:flex; flex-direction:column; align-items:center; gap:1.25rem;
+}
+.author-circle {
+  width:140px; height:140px; border-radius:50%;
+  border:1.5px solid var(--red-seal);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:0.2rem;
+}
+.author-cn { font-size:1.3rem; letter-spacing:0.15em; color:var(--red-seal); font-weight:500; }
+.author-pen { font-family:var(--sans); font-size:0.6rem; letter-spacing:0.15em; color:rgba(160,48,48,0.5); }
+.author-tagline { font-family:var(--sans); font-size:0.62rem; letter-spacing:0.1em; color:var(--text-dim); text-align:center; line-height:2; }
+.author-bio p { font-size:0.85rem; line-height:2.3; color:var(--text-mid); margin-bottom:1rem; letter-spacing:0.04em; }
+.series-list { display:flex; flex-direction:column; gap:0.5rem; margin-top:1.5rem; }
+.series-item {
+  font-family:var(--sans); font-size:0.7rem; letter-spacing:0.1em;
+  color:var(--text-dim); padding:0.5rem 1rem;
+  border:0.5px solid var(--border); display:flex; align-items:center; gap:1rem;
+}
+.series-num { color:var(--gold); font-weight:500; flex-shrink:0; }
+.series-item.current { border-color:var(--gold-dim); color:var(--text-mid); background:rgba(200,146,58,0.05); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display:none; position:fixed; inset:0; z-index:200;
+  background:rgba(4,6,13,0.88); backdrop-filter:blur(6px);
+  align-items:center; justify-content:center; padding:2rem;
+}
+.modal-overlay.open { display:flex; }
+.modal {
+  background:var(--cosmos); border:0.5px solid var(--border-strong);
+  max-width:620px; width:100%; max-height:88vh; overflow-y:auto; padding:2.5rem;
+  position:relative;
+}
+.modal-close {
+  position:absolute; top:1.25rem; right:1.5rem;
+  background:none; border:none; cursor:pointer; font-size:1.1rem; color:var(--text-dim);
+  transition:color 0.15s;
+}
+.modal-close:hover { color:var(--gold); }
+.modal-sym { font-size:2.5rem; margin-bottom:0.75rem; opacity:0.6; }
+.modal-tag { font-family:var(--sans); font-size:0.58rem; letter-spacing:0.4em; color:var(--text-dim); margin-bottom:0.4rem; }
+.modal-hexname { font-size:0.8rem; letter-spacing:0.25em; color:var(--gold); margin-bottom:0.4rem; }
+.modal-title { font-size:1.5rem; font-weight:400; letter-spacing:0.12em; color:var(--text); margin-bottom:1.25rem; }
+.modal-tagline {
+  font-size:0.88rem; line-height:2.2; letter-spacing:0.06em; color:var(--text-mid);
+  border-top:0.5px solid var(--border); border-bottom:0.5px solid var(--border);
+  padding:1.25rem 0; margin-bottom:1.5rem;
+}
+.modal-body { font-size:0.82rem; line-height:2.3; color:var(--text-mid); margin-bottom:1.5rem; letter-spacing:0.03em; }
+.modal-ai-btn {
+  width:100%; padding:0.85rem; background:var(--stardust);
+  color:var(--text); font-family:var(--sans); font-size:0.72rem; letter-spacing:0.2em;
+  border:0.5px solid var(--border-strong); cursor:pointer; transition:all 0.2s;
+  margin-bottom:1rem;
+}
+.modal-ai-btn:hover { background:var(--nebula); border-color:var(--gold); color:var(--gold); }
+.modal-ai-loading { font-family:var(--sans); font-size:0.7rem; letter-spacing:0.15em; color:var(--text-dim); display:none; animation:pulse 1.4s infinite; }
+.modal-ai-loading.visible { display:block; }
+.modal-ai-resp { font-size:0.82rem; line-height:2.4; color:var(--text-mid); border-left:2px solid var(--gold-dim); padding-left:1.25rem; display:none; margin-top:1rem; }
+.modal-ai-resp.visible { display:block; }
+
+/* ── FOOTER ── */
+footer {
+  background:var(--void); border-top:0.5px solid var(--border);
+  padding:3rem 0; z-index:1; position:relative;
+}
+footer .section-inner { display:flex; align-items:center; justify-content:space-between; }
+.footer-brand { display:flex; flex-direction:column; gap:0.4rem; }
+.footer-brand-main { font-size:1rem; letter-spacing:0.3em; color:var(--gold); }
+.footer-brand-sub { font-family:var(--sans); font-size:0.6rem; letter-spacing:0.2em; color:var(--text-dim); }
+.footer-info { font-family:var(--sans); font-size:0.62rem; letter-spacing:0.15em; color:var(--text-dim); line-height:2.2; text-align:right; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav { padding:0 1.25rem; }
+  .nav-links { display:none; }
+  .section-inner { padding:0 1.5rem; }
+  .about-grid,.author-inner,.civ-detail.active { grid-template-columns:1fr; gap:2.5rem; }
+  .civ-timeline { grid-template-columns:repeat(2,1fr); }
+  .triad-row { flex-direction:column; }
+  .triad-col { width:100%; }
+  .hex64-grid { grid-template-columns:repeat(4,1fr); }
+  footer .section-inner { flex-direction:column; gap:1.5rem; text-align:center; }
+  .footer-info { text-align:center; }
+}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-brand">
+    <span class="nav-brand-main">AI易學</span>
+    <span class="nav-brand-sub">AI解易經系列 Vol.07</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">關於本書</a></li>
+    <li><a href="#chapters">七章概覽</a></li>
+    <li><a href="#civ">文明演化</a></li>
+    <li><a href="#oracle">問卦</a></li>
+    <li><a href="#author">作者</a></li>
+  </ul>
+  <span class="nav-series">《AI解易經》系列 07</span>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-hex-ring">
+    <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="80" cy="80" r="74" fill="none" stroke="rgba(200,146,58,0.18)" stroke-width="0.5"/>
+      <circle cx="80" cy="80" r="60" fill="none" stroke="rgba(58,184,200,0.12)" stroke-width="0.5"/>
+      <g class="ring-spin">
+        <circle cx="80" cy="6" r="2.5" fill="rgba(200,146,58,0.6)"/>
+        <circle cx="154" cy="80" r="2" fill="rgba(200,146,58,0.4)"/>
+        <circle cx="80" cy="154" r="2.5" fill="rgba(200,146,58,0.6)"/>
+        <circle cx="6" cy="80" r="2" fill="rgba(200,146,58,0.4)"/>
+        <circle cx="132" cy="23" r="1.5" fill="rgba(58,184,200,0.5)"/>
+        <circle cx="137" cy="137" r="1.5" fill="rgba(58,184,200,0.5)"/>
+        <circle cx="23" cy="137" r="1.5" fill="rgba(58,184,200,0.5)"/>
+        <circle cx="23" cy="23" r="1.5" fill="rgba(58,184,200,0.5)"/>
+        <path d="M80 6 L154 80 L80 154 L6 80 Z" fill="none" stroke="rgba(200,146,58,0.08)" stroke-width="0.5"/>
+        <path d="M80 6 L80 154 M6 80 L154 80" stroke="rgba(200,146,58,0.06)" stroke-width="0.5"/>
+      </g>
+      <g class="ring-spin2">
+        <path d="M80 20 L137 52.5 L137 107.5 L80 140 L23 107.5 L23 52.5 Z" fill="none" stroke="rgba(58,184,200,0.12)" stroke-width="0.5"/>
+      </g>
+    </svg>
+    <div class="hero-inner-symbol">易</div>
+  </div>
+  <div class="hero-series-badge">AI 解易經系列 ｜ Vol. 07 ｜ 文明・科技・宇宙</div>
+  <h1 class="hero-title"><span>AI易學</span></h1>
+  <p class="hero-subtitle">文明、科技與宇宙演化</p>
+  <p class="hero-sub-en">I CHING · ARTIFICIAL INTELLIGENCE · CIVILIZATIONAL EVOLUTION</p>
+  <div class="hero-quote">
+    <p>人工智慧研究的是：<strong>模式</strong>。<br>
+    《易經》研究的是：<strong>變化</strong>。<br>
+    而模式，正是變化留下的軌跡。<br>
+    <br>本書展開一場跨越三千年的對話。</p>
+  </div>
+  <div class="hero-cta">
+    <a href="#chapters" class="btn-gold">探索七章</a>
+    <a href="#civ" class="btn-outline">文明演化地圖</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-tag">ABOUT THE BOOK</p>
+        <h2 class="section-title">跨越三千年的對話</h2>
+        <div class="divider-gold"></div>
+        <p>三千年前，古人仰望星空，形成了《易經》。<br>三千年後，我們創造了人工智慧。<br>在許多人眼中，兩者分屬不同世界——一個屬於過去，一個屬於未來。</p>
+        <p>然而在作者陳易生看來，兩者關注的其實是<em>同一件事</em>：當世界不斷變化，智慧應該如何產生？</p>
+        <p>《AI易學》是《AI解易經》系列第七冊，將易經視野從個人決策拓展至<em>文明尺度</em>——從農業文明到星際文明，從人工智慧到機械生命，從地球到宇宙。</p>
+        <div class="about-key-line">
+          這不是一本預言未來的書。<br>
+          因為未來從來無法被預言。<br>
+          這是一本<em>理解未來</em>的書。
+        </div>
+        <p>所有未來，都誕生於當下的變化之中。而《易經》，正是一部關於變化的書。</p>
+      </div>
+      <div>
+        <div class="triangle">
+          <p class="triangle-title">文明三角模型</p>
+          <svg class="triangle-svg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="2" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <!-- Triangle -->
+            <polygon points="110,20 210,175 10,175" fill="none" stroke="rgba(200,146,58,0.25)" stroke-width="0.5"/>
+            <polygon points="110,45 190,165 30,165" fill="none" stroke="rgba(58,184,200,0.15)" stroke-width="0.5"/>
+            <!-- Connecting lines -->
+            <line x1="110" y1="20" x2="110" y2="175" stroke="rgba(200,146,58,0.1)" stroke-width="0.5" stroke-dasharray="3,4"/>
+            <line x1="10" y1="175" x2="210" y2="175" stroke="rgba(200,146,58,0.1)" stroke-width="0.5" stroke-dasharray="3,4"/>
+            <line x1="110" y1="20" x2="10" y2="175" stroke="rgba(200,146,58,0.1)" stroke-width="0.5" stroke-dasharray="3,4"/>
+            <!-- Nodes -->
+            <circle cx="110" cy="20" r="16" fill="rgba(200,146,58,0.12)" stroke="rgba(200,146,58,0.5)" stroke-width="1" filter="url(#glow)"/>
+            <text x="110" y="25" text-anchor="middle" font-size="11" fill="#c8923a" font-family="serif">易</text>
+            <circle cx="10" cy="175" r="16" fill="rgba(58,184,200,0.1)" stroke="rgba(58,184,200,0.4)" stroke-width="1" filter="url(#glow)"/>
+            <text x="10" y="180" text-anchor="middle" font-size="10" fill="#3ab8c8" font-family="sans-serif">AI</text>
+            <circle cx="210" cy="175" r="16" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="1" filter="url(#glow)"/>
+            <text x="210" y="178" text-anchor="middle" font-size="9" fill="rgba(230,220,200,0.8)" font-family="serif">人類</text>
+            <!-- Center dot -->
+            <circle cx="110" cy="123" r="4" fill="rgba(200,146,58,0.6)" filter="url(#glow)"/>
+            <!-- Labels -->
+            <text x="110" y="108" text-anchor="middle" font-size="7.5" fill="rgba(200,146,58,0.5)" font-family="sans-serif" letter-spacing="2">結構·方向·演化</text>
+            <text x="55" y="158" text-anchor="middle" font-size="7" fill="rgba(58,184,200,0.5)" font-family="sans-serif" letter-spacing="1">計算·分析</text>
+            <text x="165" y="158" text-anchor="middle" font-size="7" fill="rgba(230,220,200,0.4)" font-family="sans-serif" letter-spacing="1">價值·意義</text>
+          </svg>
+          <p class="triangle-formula">
+            <strong>AI</strong> × <strong>人類</strong> × <strong>易經</strong><br>
+            三者共同演化，構成文明三角
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTERS -->
+<section id="chapters">
+  <div class="section-inner">
+    <p class="section-tag">SEVEN CHAPTERS</p>
+    <h2 class="section-title">七章脈絡</h2>
+    <p class="section-sub">從人工智慧出發，穿越複雜系統與科技革命，跨越文明週期與星際想像，直抵機械生命與宇宙語法的終極叩問。</p>
+    <div class="divider-gold"></div>
+    <div class="ch-grid" id="ch-grid"></div>
+  </div>
+</section>
+
+<!-- CIVILIZATION TIMELINE -->
+<section id="civ">
+  <div class="section-inner">
+    <p class="section-tag">CHAPTER 3 · CIVILIZATION EVOLUTION</p>
+    <h2 class="section-title">文明演化地圖</h2>
+    <p class="section-sub">六十四卦映照整個人類文明的演化歷程——每一個時代，都有對應的卦象。點擊各文明時代深入探索。</p>
+    <div class="divider-gold"></div>
+    <div class="civ-timeline">
+      <div class="civ-era active" onclick="selectEra(0)">
+        <div class="era-symbol">🌾</div>
+        <p class="era-hex">坤卦 ☷☷</p>
+        <h3 class="era-name">農業文明</h3>
+        <p class="era-period">約一萬年前起</p>
+      </div>
+      <div class="civ-era" onclick="selectEra(1)">
+        <div class="era-symbol">⚙️</div>
+        <p class="era-hex">震卦 ☳☷ · 乾卦 ☰☰</p>
+        <h3 class="era-name">工業文明</h3>
+        <p class="era-period">18世紀起</p>
+      </div>
+      <div class="civ-era" onclick="selectEra(2)">
+        <div class="era-symbol">🌐</div>
+        <p class="era-hex">離卦 ☲☲</p>
+        <h3 class="era-name">資訊文明</h3>
+        <p class="era-period">20世紀後期</p>
+      </div>
+      <div class="civ-era" onclick="selectEra(3)">
+        <div class="era-symbol">🤖</div>
+        <p class="era-hex">未濟卦 ☲☵</p>
+        <h3 class="era-name">AI文明</h3>
+        <p class="era-period">21世紀・進行中</p>
+      </div>
+    </div>
+    <div id="civ-detail-box"></div>
+  </div>
+</section>
+
+<!-- TRIAD -->
+<section id="triad">
+  <div class="section-inner">
+    <p class="section-tag">CHAPTER 1 · THREE INTELLIGENCES</p>
+    <h2 class="section-title">三種智慧的分工</h2>
+    <p class="section-sub">AI、人類、易經——三者各有所長，缺一不可。</p>
+    <div class="divider-gold"></div>
+    <div class="triad-visual">
+      <div class="triad-row">
+        <div class="triad-col">
+          <p class="triad-col-label">ARTIFICIAL INTELLIGENCE</p>
+          <h3 class="triad-col-title" style="color:var(--cyan)">AI 負責</h3>
+          <div class="triad-items">
+            <div class="triad-item">計算　Calculation</div>
+            <div class="triad-item">分析　Analysis</div>
+            <div class="triad-item">模擬　Simulation</div>
+            <div class="triad-item">預測　Prediction</div>
+          </div>
+        </div>
+        <div class="triad-col">
+          <p class="triad-col-label">HUMAN BEING</p>
+          <h3 class="triad-col-title" style="color:rgba(230,220,200,0.9)">人類 負責</h3>
+          <div class="triad-items">
+            <div class="triad-item">價值　Value</div>
+            <div class="triad-item">判斷　Judgment</div>
+            <div class="triad-item">責任　Responsibility</div>
+            <div class="triad-item">意義　Meaning</div>
+          </div>
+        </div>
+        <div class="triad-col">
+          <p class="triad-col-label">I CHING · 易經</p>
+          <h3 class="triad-col-title" style="color:var(--gold)">易經 負責</h3>
+          <div class="triad-items">
+            <div class="triad-item">結構　Structure</div>
+            <div class="triad-item">方向　Direction</div>
+            <div class="triad-item">平衡　Balance</div>
+            <div class="triad-item">演化　Evolution</div>
+          </div>
+        </div>
+      </div>
+      <p class="triad-connector">▲　三者共同演化，構成下一個文明的智慧架構　▲</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORACLE -->
+<section id="oracle">
+  <div class="section-inner">
+    <p class="section-tag">AI-POWERED DIVINATION</p>
+    <h2 class="section-title">問卦 · AI解易</h2>
+    <p class="section-sub">隨機起卦，以AI詮釋卦象與文明演化的關係。</p>
+    <div class="divider-gold"></div>
+    <div class="oracle-container">
+      <div class="oracle-hex-display" id="oracle-sym">☰☰</div>
+      <p class="oracle-q" id="oracle-q">乾為天，天行健，君子以自強不息。</p>
+      <p class="oracle-meta" id="oracle-meta">第一卦｜乾卦｜天</p>
+      <button class="oracle-btn" onclick="drawOracle()">重新起卦　⟳</button>
+      <button class="oracle-ai-btn" onclick="oracleAsk()">問 AI：此卦與文明演化的關係　↗</button>
+      <div class="oracle-loading" id="oracle-loading">易象流轉，AI推演中……</div>
+      <div class="oracle-response" id="oracle-resp"></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPENDIX -->
+<section id="appendix">
+  <div class="section-inner">
+    <p class="section-tag">APPENDIX 1 · 64 HEXAGRAMS</p>
+    <h2 class="section-title">六十四卦覽</h2>
+    <p class="section-sub">點擊任一卦，以 AI 解析其在文明演化中的意義。</p>
+    <div class="divider-gold"></div>
+    <div class="hex64-grid" id="hex64-grid"></div>
+  </div>
+</section>
+
+<!-- AUTHOR -->
+<section id="author">
+  <div class="section-inner">
+    <p class="section-tag">ABOUT THE AUTHOR</p>
+    <h2 class="section-title">作者</h2>
+    <div class="divider-gold"></div>
+    <div class="author-inner">
+      <div class="author-emblem">
+        <div class="author-circle">
+          <span class="author-cn">陳易生</span>
+          <span class="author-pen">易生</span>
+        </div>
+        <p class="author-tagline">時間定位學創立者<br>《易經》現代化研究者<br>著作逾十二部</p>
+      </div>
+      <div>
+        <div class="author-bio">
+          <p>1955 年生於金門，輔仁大學大傳系畢業。提出《時間相位易斷》動態決策模型，以天時 × 人事的雙軌系統解析事件結構；並設計《易經麻將》作為卦象教具，將古代象數轉化為現代可操作方法。</p>
+          <p>致力讓《易經》走出神秘、回到現實，成為人人皆可使用的「時間定位學」。</p>
+        </div>
+        <h4 style="font-size:0.7rem;letter-spacing:0.35em;color:var(--text-dim);margin-bottom:1rem;font-weight:400;">《AI解易經》全系列</h4>
+        <div class="series-list">
+          <div class="series-item"><span class="series-num">01</span>AI解易經：基礎解卦入門</div>
+          <div class="series-item"><span class="series-num">02</span>AI解易經：人生決策篇</div>
+          <div class="series-item"><span class="series-num">03</span>AI解易經：關係與溝通篇</div>
+          <div class="series-item"><span class="series-num">04</span>AI解易經：事業與領導篇</div>
+          <div class="series-item"><span class="series-num">05</span>AI解易經：健康與身心篇</div>
+          <div class="series-item"><span class="series-num">06</span>AI易學：思想篇</div>
+          <div class="series-item current"><span class="series-num">07</span>AI易學：文明、科技與宇宙演化　← 本書</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="section-inner">
+    <div class="footer-brand">
+      <span class="footer-brand-main">AI易學</span>
+      <span class="footer-brand-sub">文明・科技・宇宙演化</span>
+    </div>
+    <div class="footer-info">
+      <p>陳易生 著</p>
+      <p>《AI解易經》系列 第七冊</p>
+      <p>Civilization · Technology · Cosmic Evolution</p>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal" id="modal-inner">
+    <button class="modal-close" onclick="document.getElementById('modal').classList.remove('open')">✕</button>
+    <div class="modal-sym" id="m-sym"></div>
+    <p class="modal-tag" id="m-tag"></p>
+    <p class="modal-hexname" id="m-hexname"></p>
+    <h2 class="modal-title" id="m-title"></h2>
+    <div class="modal-tagline" id="m-tagline"></div>
+    <div class="modal-body" id="m-body"></div>
+    <button class="modal-ai-btn" onclick="modalAsk()">問 AI：此章核心洞見　↗</button>
+    <div class="modal-ai-loading" id="m-loading">AI推演中……</div>
+    <div class="modal-ai-resp" id="m-resp"></div>
+  </div>
+</div>
+
+<script>
+const CHAPTERS_DATA = [
+  {
+    num:'序章', hex:'', sym:'', title:'當《易經》離開古代中國',
+    tagline:'真正偉大的思想，並不依附於特定時代，而能在不同文明條件下持續解釋新的世界。',
+    body:'農業文明、工業文明、資訊文明、AI文明——形式不斷改變，但《易經》所描述的，從來不是古代中國，而是變化本身。',
+    prompt:'本書序章探討《易經》如何超越時代限制，成為具有普遍性的思想工具。請以150字的散文形式，說明這種超越性的本質與意義。'
+  },
+  {
+    num:'第一章', hex:'乾卦 ☰☰', sym:'☰', title:'易經與人工智慧',
+    tagline:'當演算法開始學習世界，《易經》正在重新定義智慧。',
+    body:'AI研究的是變化的模式；易經研究的是變化本身。六十四卦可被理解為六十四種系統狀態——這與現代AI模型的狀態空間驚人相似。人工智慧或許能改變文明的速度，但只有智慧，才能決定文明前往何方。',
+    prompt:'請以陳易生的思想脈絡，用繁體中文、150字散文，說明「人工智慧」與「易經」在智慧本質上的共同點與根本差異。'
+  },
+  {
+    num:'第二章', hex:'屯卦 ☵☳', sym:'☵', title:'易經與複雜系統',
+    tagline:'從六十四卦到混沌理論：三千年前的《易經》，是否早已觸及複雜系統的核心？',
+    body:'混沌理論揭示微小變化可能創造巨大結果；自組織理論揭示秩序能從互動中自然誕生。而易經揭示：一切變化背後，都存在可被理解的結構。六十四卦其實就是最早的「狀態空間模型」。',
+    prompt:'請用繁體中文150字，從「複雜系統」視角解析《易經》六十四卦如何描述系統的自組織與湧現現象。'
+  },
+  {
+    num:'第三章', hex:'震卦→離卦→未濟', sym:'☳', title:'易經與科技革命',
+    tagline:'從農業文明到人工智慧文明：六十四卦中的人類文明演化史。',
+    body:'農業文明對應坤卦（承載孕育），工業文明對應震卦與乾卦（驚動創造），資訊文明對應離卦（光明傳播），AI文明對應未濟卦（尚未完成）。每一個文明時代，都有其對應的卦象與演化規律。',
+    prompt:'請用繁體中文150字，解析為何「未濟卦」是AI文明時代最深刻的卦象象徵。'
+  },
+  {
+    num:'第四章', hex:'泰卦 ☷☰', sym:'☷', title:'易經與文明週期',
+    tagline:'文明從來不是線性的——它是突破、穩定、失衡、崩潰、重組的循環。',
+    body:'文明本身也是複雜系統——誕生、成長、繁榮、失衡、崩潰、重組的循環。這與六十四卦所描述的演化模式高度一致。從黃河流域的古代文明到全球化的現代文明，六十四卦始終是那張不變的演化地圖。',
+    prompt:'請用繁體中文150字，說明《易經》的「文明週期觀」與西方歷史學中的文明循環理論有何相似與不同之處。'
+  },
+  {
+    num:'第五章', hex:'需卦 ☵☰', sym:'☵', title:'易經與星際文明',
+    tagline:'當人類離開地球，我們帶走的或許不只是科技；陪伴文明穿越群星的，將是理解變化的智慧。',
+    body:'多行星文明、宇宙治理、跨文明合作——六十四卦的應用尺度將從個人命運擴展到星際文明。無論來自哪顆星球，只要存在誕生與消亡、合作與衝突、穩定與變化，便必然面對相同問題。',
+    prompt:'請用繁體中文150字，探討若人類建立多行星文明，《易經》作為「宇宙文明語言」的可能性與意涵。'
+  },
+  {
+    num:'第六章', hex:'乾卦→革卦', sym:'☱', title:'AI生命與機械文明',
+    tagline:'當人工智慧不再只是工具，而成為文明主體，《易經》將如何理解新的生命形式？',
+    body:'生命的本質究竟是碳基身體，還是持續演化的能力？當AI具備持續學習、自主目標、自我修正、自我複製能力，人類文明將第一次面對非生物智慧生命。易經提醒：亢龍有悔——任何系統失去制衡，都可能產生風險。',
+    prompt:'請用繁體中文150字，從易經視角思考「AI生命」的倫理邊界——什麼時候AI應該受到制衡？'
+  },
+  {
+    num:'第七章', hex:'未濟卦 ☲☵', sym:'☲', title:'易經的下一個三千年',
+    tagline:'當伏羲再次畫卦，六十四卦從未結束，只是進入了下一個宇宙尺度的展開。',
+    body:'六十四卦的三種未來進化：數據化易經（卦象成為模型參數）、AI易經（AI直接推演卦象）、文明易經（六十四卦成為文明演化語法）。未來的《易經》可能同時是哲學、科學、系統理論、AI框架與宇宙語言。',
+    prompt:'請用繁體中文150字，描述《易經》在未來三千年中最可能的演化路徑與最終形態。'
+  },
+];
+
+const ERAS = [
+  {
+    sym:'🌾', hex:'坤卦 ☷☷', name:'農業文明', period:'約一萬年前起',
+    chars:['🌱 承載孕育：坤卦精神','🏡 穩定定居：從遊牧到農耕','👨‍👩‍👧 家族倫理：穩定秩序','📅 順應天時：季節循環'],
+    body:'農業革命使人類第一次定居，建立村落、儲存糧食、發展家庭。坤卦（地）的特性——承載、孕育、積累、生長——正是農業文明的核心精神。然而，穩定過度發展便成保守、僵化、封閉，孕育出新的力量。',
+    shadow:'然而任何文明都有極限——當穩定變成僵化，變革便不可避免。'
+  },
+  {
+    sym:'⚙️', hex:'震卦 ☳☷ · 乾卦 ☰☰', name:'工業文明', period:'18世紀起',
+    chars:['⚡ 震卦：文明的驚雷','🏭 乾卦：創造力大爆發','🚂 突破物理限制','⚠️ 亢龍有悔：失衡的代價'],
+    body:'蒸汽機讓機械取代人力，工業革命是一道文明之雷（震卦）。同時也具有乾卦特質——創造、開拓、進取、擴張。然而乾卦走到極致，便出現「亢龍有悔」：戰爭、殖民、環境破壞。創造力若失去平衡，也可能變成毀滅力。',
+    shadow:'創造力的極致，是「亢龍有悔」——工業文明的殖民與戰爭正是此卦的警示。'
+  },
+  {
+    sym:'🌐', hex:'離卦 ☲☲', name:'資訊文明', period:'20世紀後期',
+    chars:['💡 光明傳播：網路之火','🔗 全球連結：資訊流動','⚠️ 附麗特性：必須依附','🧠 假訊息與認知操控'],
+    body:'電腦與網際網路的興起使資訊成為最重要的資源。離卦（火）代表光明、傳播、顯現、連結——網路正是現代文明之火。然而離卦也有「附麗」特性：火必須依附燃料。資訊愈多不代表智慧愈多，光愈強陰影也愈深。',
+    shadow:'資訊爆炸帶來假訊息、認知操控、演算法偏見——這是離卦「附麗」特性的另一面。'
+  },
+  {
+    sym:'🤖', hex:'未濟卦 ☲☵', name:'AI文明', period:'21世紀・進行中',
+    chars:['🔥 未濟：尚未完成','🧬 智力的放大：前所未有','❓ 三大問題待解','∞ 新秩序尚未成形'],
+    body:'AI革命不同於過去——農業放大體力，工業放大機械力，資訊放大資訊力，而AI正在放大智力。這是文明結構的改變，而非科技升級。未濟卦（火在水上）象徵尚未完成——新的秩序、倫理、文明規則都仍在形成之中。',
+    shadow:'智慧是否能被複製？決策權屬於誰？文明目的為何？——這三個問題超越科技，進入哲學領域。'
+  },
+];
+
+const HEXAGRAMS_64 = [
+  {n:'乾',s:'☰☰'},{n:'坤',s:'☷☷'},{n:'屯',s:'☵☳'},{n:'蒙',s:'☶☵'},
+  {n:'需',s:'☵☰'},{n:'訟',s:'☰☵'},{n:'師',s:'☷☵'},{n:'比',s:'☵☷'},
+  {n:'小畜',s:'☴☰'},{n:'履',s:'☰☱'},{n:'泰',s:'☷☰'},{n:'否',s:'☰☷'},
+  {n:'同人',s:'☰☲'},{n:'大有',s:'☲☰'},{n:'謙',s:'☷☶'},{n:'豫',s:'☳☷'},
+  {n:'隨',s:'☱☳'},{n:'蠱',s:'☶☴'},{n:'臨',s:'☷☱'},{n:'觀',s:'☴☷'},
+  {n:'噬嗑',s:'☲☳'},{n:'賁',s:'☶☲'},{n:'剝',s:'☶☷'},{n:'復',s:'☷☳'},
+  {n:'無妄',s:'☰☳'},{n:'大畜',s:'☶☰'},{n:'頤',s:'☶☳'},{n:'大過',s:'☱☴'},
+  {n:'坎',s:'☵☵'},{n:'離',s:'☲☲'},{n:'咸',s:'☱☶'},{n:'恆',s:'☳☴'},
+  {n:'遯',s:'☰☶'},{n:'大壯',s:'☳☰'},{n:'晉',s:'☲☷'},{n:'明夷',s:'☷☲'},
+  {n:'家人',s:'☴☲'},{n:'睽',s:'☲☱'},{n:'蹇',s:'☵☶'},{n:'解',s:'☳☵'},
+  {n:'損',s:'☶☱'},{n:'益',s:'☳☴'},{n:'夬',s:'☱☰'},{n:'姤',s:'☰☴'},
+  {n:'萃',s:'☱☷'},{n:'升',s:'☷☴'},{n:'困',s:'☱☵'},{n:'井',s:'☵☴'},
+  {n:'革',s:'☱☲'},{n:'鼎',s:'☲☴'},{n:'震',s:'☳☳'},{n:'艮',s:'☶☶'},
+  {n:'漸',s:'☴☶'},{n:'歸妹',s:'☳☱'},{n:'豐',s:'☳☲'},{n:'旅',s:'☲☶'},
+  {n:'巽',s:'☴☴'},{n:'兌',s:'☱☱'},{n:'渙',s:'☴☵'},{n:'節',s:'☵☱'},
+  {n:'中孚',s:'☴☱'},{n:'小過',s:'☳☶'},{n:'既濟',s:'☵☲'},{n:'未濟',s:'☲☵'},
+];
+
+const ORACLE_64 = [
+  {s:'☰☰',n:'乾卦',nat:'天',q:'天行健，君子以自強不息。'},
+  {s:'☷☷',n:'坤卦',nat:'地',q:'地勢坤，君子以厚德載物。'},
+  {s:'☵☳',n:'屯卦',nat:'水雷',q:'雲雷屯——萬物始生，險難之中孕育生機。'},
+  {s:'☶☵',n:'蒙卦',nat:'山水',q:'蒙以養正，聖功也。'},
+  {s:'☵☰',n:'需卦',nat:'水天',q:'時機未至，需而不進，待天時也。'},
+  {s:'☲☲',n:'離卦',nat:'火火',q:'離，麗也；日月麗乎天，百穀草木麗乎土。'},
+  {s:'☷☰',n:'泰卦',nat:'地天',q:'天地交泰，萬物通也；上下交而其志同也。'},
+  {s:'☲☵',n:'未濟卦',nat:'火水',q:'未濟，終焉——非結束，是新的宇宙週期之始。'},
+];
+
+let currentChapter = null;
+let currentOracle = ORACLE_64[0];
+
+// Render chapters
+document.getElementById('ch-grid').innerHTML = CHAPTERS_DATA.map((c,i) => `
+  <div class="ch-card" data-sym="${c.sym}" onclick="openChapter(${i})">
+    <p class="ch-num">${c.num}</p>
+    <p class="ch-hexname">${c.hex}</p>
+    <h3 class="ch-title">${c.title}</h3>
+    <p class="ch-tagline">${c.tagline}</p>
+  </div>
+`).join('');
+
+// Render 64 hexagrams
+document.getElementById('hex64-grid').innerHTML = HEXAGRAMS_64.map((h,i) => `
+  <div class="hex64-cell" onclick="openHex64(${i})">
+    <span class="h64-sym">${h.s}</span>
+    <span class="h64-name">${h.n}</span>
+    <span class="h64-num">${i+1}</span>
+  </div>
+`).join('');
+
+// Civilization eras
+function selectEra(idx) {
+  document.querySelectorAll('.civ-era').forEach((e,i) => e.classList.toggle('active', i===idx));
+  const era = ERAS[idx];
+  const box = document.getElementById('civ-detail-box');
+  box.className='civ-detail active';
+  box.innerHTML = `
+    <div class="civ-detail-text">
+      <h4>${era.sym} ${era.name}　${era.hex}</h4>
+      <p>${era.body}</p>
+      <p style="font-style:italic;color:var(--text-dim);font-size:0.78rem;border-left:2px solid var(--gold-dim);padding-left:1rem;">${era.shadow}</p>
+    </div>
+    <div class="civ-chars">
+      ${era.chars.map(c=>`<div class="civ-char"><span class="civ-char-icon">${c.split(' ')[0]}</span><span>${c.substring(c.indexOf(' ')+1)}</span></div>`).join('')}
+    </div>
+  `;
+}
+selectEra(0);
+
+// Oracle
+function drawOracle() {
+  const idx = Math.floor(Math.random()*ORACLE_64.length);
+  currentOracle = ORACLE_64[idx];
+  document.getElementById('oracle-sym').textContent = currentOracle.s;
+  document.getElementById('oracle-q').textContent = currentOracle.q;
+  document.getElementById('oracle-meta').textContent = `${currentOracle.n}｜${currentOracle.nat}`;
+  document.getElementById('oracle-resp').textContent='';
+  document.getElementById('oracle-resp').classList.remove('visible');
+}
+
+async function oracleAsk() {
+  const loading = document.getElementById('oracle-loading');
+  const resp = document.getElementById('oracle-resp');
+  loading.classList.add('visible');
+  resp.classList.remove('visible');
+  resp.textContent='';
+  const prompt = `你是《AI易學：文明、科技與宇宙演化》的作者陳易生，以繁體中文散文詩形式（150字以內），解析「${currentOracle.n}」（${currentOracle.nat}，卦辭：${currentOracle.q}）在文明演化與AI時代的深層意義，語氣深邃而有洞察力，不分點。`;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:prompt}]})
+    });
+    const data = await res.json();
+    const text = data.content?.map(i=>i.text||'').join('')||'（暫無回應）';
+    loading.classList.remove('visible');
+    resp.textContent=text; resp.classList.add('visible');
+  } catch(e) {
+    loading.classList.remove('visible');
+    resp.textContent='連結受阻，請稍後再試。'; resp.classList.add('visible');
+  }
+}
+
+// Chapter modal
+function openChapter(i) {
+  currentChapter = CHAPTERS_DATA[i];
+  document.getElementById('m-sym').textContent = currentChapter.sym;
+  document.getElementById('m-tag').textContent = currentChapter.num;
+  document.getElementById('m-hexname').textContent = currentChapter.hex;
+  document.getElementById('m-title').textContent = currentChapter.title;
+  document.getElementById('m-tagline').textContent = currentChapter.tagline;
+  document.getElementById('m-body').textContent = currentChapter.body;
+  document.getElementById('m-resp').textContent=''; document.getElementById('m-resp').classList.remove('visible');
+  document.getElementById('m-loading').classList.remove('visible');
+  document.getElementById('modal').classList.add('open');
+}
+
+async function modalAsk() {
+  if(!currentChapter) return;
+  const loading = document.getElementById('m-loading');
+  const resp = document.getElementById('m-resp');
+  loading.classList.add('visible'); resp.classList.remove('visible'); resp.textContent='';
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:currentChapter.prompt}]})
+    });
+    const data = await res.json();
+    const text = data.content?.map(i=>i.text||'').join('')||'（暫無回應）';
+    loading.classList.remove('visible');
+    resp.textContent=text; resp.classList.add('visible');
+  } catch(e) {
+    loading.classList.remove('visible');
+    resp.textContent='連結受阻，請稍後再試。'; resp.classList.add('visible');
+  }
+}
+
+// 64 hexagram modal
+function openHex64(i) {
+  const h = HEXAGRAMS_64[i];
+  currentChapter = {
+    sym: h.s, num:`第${i+1}卦`, hex:h.n, title:`${h.n}卦`,
+    tagline:`《易經》第${i+1}卦，卦象為${h.s}`,
+    body:`${h.n}卦是六十四卦之一，在文明演化與AI時代中有其獨特意義。`,
+    prompt:`以繁體中文150字，從《AI易學》文明演化的視角，解析「${h.n}卦」（${h.s}）在AI時代、文明週期或宇宙演化中的象徵意義與智慧，語氣深邃，不分點。`
+  };
+  document.getElementById('m-sym').textContent=h.s;
+  document.getElementById('m-tag').textContent=`第${i+1}卦`;
+  document.getElementById('m-hexname').textContent=h.n;
+  document.getElementById('m-title').textContent=`${h.n}卦`;
+  document.getElementById('m-tagline').textContent=`卦象：${h.s}`;
+  document.getElementById('m-body').textContent=`點擊下方按鈕，以AI解析${h.n}卦在文明演化中的意義。`;
+  document.getElementById('m-resp').textContent=''; document.getElementById('m-resp').classList.remove('visible');
+  document.getElementById('m-loading').classList.remove('visible');
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e) { if(e.target===document.getElementById('modal')) document.getElementById('modal').classList.remove('open'); }
+</script>
+</body>
+</html>
